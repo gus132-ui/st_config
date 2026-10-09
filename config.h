@@ -102,34 +102,9 @@ unsigned int tabspaces = 8;
 char *xdndescchar = " !\"#$&'()*;<>?[\\]^`{|}~";
 
 /* Terminal colors (16 first used in escape sequence) */
-static const char *colorname[] = {
-	/* Transfiguration icon palette — colors sampled from the icon:
-	 * hills, terracotta robes, gold halos, salmon clouds */
-	/* 0-7: normal colors */
-	[0] = "#333b34", /* black   (hill shadow)   */
-	[1] = "#c05c48", /* red     (terracotta)    */
-	[2] = "#6e7d54", /* green   (olive robe)    */
-	[3] = "#c9a55e", /* yellow  (gold-mustard)  */
-	[4] = "#667f8c", /* blue    (slate-teal)    */
-	[5] = "#a66866", /* magenta (dusty rose)    */
-	[6] = "#5e8c7e", /* cyan    (hill teal)     */
-	[7] = "#d6ccb4", /* white   (parchment)     */
-
-	/* 8-15: bright colors */
-	[8]  = "#6b6b5c",
-	[9]  = "#d9705a",
-	[10] = "#8fa06a",
-	[11] = "#ddbe7e",
-	[12] = "#8aa6b4",
-	[13] = "#c08480", /* salmon clouds */
-	[14] = "#84ae9e",
-	[15] = "#f0e9d8",
-
-	/* extra slots (if your config has more, keep them or set as needed) */
-	[256] = "#e6dec6", /* default foreground (warm cream)  */
-	[257] = "#262e28", /* default background (dark hills)  */
-	[258] = "#d3b380", /* cursor = gold halo               */
-};
+/* Colour scheme lives in its own file -- swap this include to switch
+ * schemes (e.g. colors-kasprzak.h). See that file for colorname[]. */
+#include "colors-techbook.h"
 
 
 /*
