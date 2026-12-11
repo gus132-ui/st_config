@@ -1,0 +1,5 @@
+# build outputs
+st
+*.o
+# written by `theme <scheme>`; see config.h
+colors.h

@@ -12,11 +12,15 @@ all: st
 config.h:
 	cp config.def.h config.h
 
+# colors.h: written by `theme <scheme>` (git-ignored); default if missing
+colors.h:
+	echo '#include "colors-transfiguration.h"' > colors.h
+
 .c.o:
 	$(CC) $(STCFLAGS) -c $<
 
-st.o: config.h st.h win.h
-x.o: arg.h config.h st.h win.h
+st.o: config.h colors.h st.h win.h
+x.o: arg.h config.h colors.h st.h win.h
 
 $(OBJ): config.h config.mk
 

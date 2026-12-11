@@ -102,9 +102,11 @@ unsigned int tabspaces = 8;
 char *xdndescchar = " !\"#$&'()*;<>?[\\]^`{|}~";
 
 /* Terminal colors (16 first used in escape sequence) */
-/* Colour scheme lives in its own file -- swap this include to switch
- * schemes (e.g. colors-kasprzak.h). See that file for colorname[]. */
-#include "colors-techbook.h"
+/* Colour scheme: colors.h is a one-line, git-ignored file holding
+ * #include "colors-<scheme>.h". `theme <scheme>` rewrites it, so switching
+ * schemes no longer changes a tracked file. `make` creates it with the
+ * transfiguration scheme if it is missing. colorname[] is in colors-*.h. */
+#include "colors.h"
 
 
 /*
