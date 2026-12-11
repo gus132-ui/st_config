@@ -3,3 +3,4 @@ st
 *.o
 # written by `theme <scheme>`; see config.h
 colors.h
+config.local.mk
