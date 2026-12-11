@@ -16,8 +16,13 @@ static int borderpx = 2;
  * 4: value of shell in /etc/passwd
  * 5: value of shell in config.h
  */
-static char *shell = "/usr/bin/zsh";
-static char *shell_args[] = { "/usr/bin/zsh", "-l", NULL };
+/* Always this shell (SHELL is ignored, see execsh). Absolute path, since
+ * tmux falls back to /bin/sh for a relative $SHELL. Per machine: set
+ * STSHELL in config.local.mk, e.g. OpenBSD: -DSTSHELL='"/usr/local/bin/zsh"' */
+#ifndef STSHELL
+#define STSHELL "/usr/bin/zsh"
+#endif
+static char *shell = STSHELL;
 char *utmp = NULL;
 /* scroll program: to enable use a string like "scroll" */
 char *scroll = NULL;
