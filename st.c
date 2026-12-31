@@ -1087,6 +1087,55 @@ newterm(const Arg* a)
 	}
 }
 
+/* Run arg->v with the text now in the window (scrolled view included) on its
+ * stdin. Lines wrapped by st are joined, so a long URL stays in one piece. */
+void
+pipescreen(const Arg *a)
+{
+	char buf[UTF_SIZ], **cmd = (char **)a->v;
+	int fd[2], x, y, len;
+	pid_t p;
+	FILE *f;
+
+	if ((p = fork()) < 0) {
+		fprintf(stderr, "fork failed: %s\n", strerror(errno));
+		return;
+	}
+	if (p > 0) {
+		waitpid(p, NULL, 0);
+		return;
+	}
+	/* child: detach through a second fork, then writer | command */
+	signal(SIGCHLD, SIG_DFL);
+	if (fork() != 0)
+		_exit(0);
+	setsid();
+	close(cmdfd); /* or a browser started here would hold our pty open */
+	if (pipe(fd) < 0 || (p = fork()) < 0)
+		_exit(1);
+	if (p == 0) {
+		dup2(fd[0], STDIN_FILENO);
+		close(fd[0]);
+		close(fd[1]);
+		execvp(cmd[0], cmd);
+		fprintf(stderr, "st: %s: %s\n", cmd[0], strerror(errno));
+		_exit(1);
+	}
+	close(fd[0]);
+	if (!(f = fdopen(fd[1], "w")))
+		_exit(1);
+	for (y = 0; y < term.row; y++) {
+		len = tlinelen(y);
+		for (x = 0; x < len; x++)
+			if (!(TLINE(y)[x].mode & ATTR_WDUMMY))
+				fwrite(buf, 1, utf8encode(TLINE(y)[x].u, buf), f);
+		if (!(TLINE(y)[term.col - 1].mode & ATTR_WRAP))
+			fputc('\n', f);
+	}
+	fclose(f);
+	_exit(0);
+}
+
 static int
 chdir_by_pid(pid_t pid)
 {

@@ -196,11 +196,21 @@ static MouseShortcut mshortcuts[] = {
 #define MODKEY Mod1Mask
 #define TERMMOD (ControlMask|ShiftMask)
 
+/* links on screen -> dmenu (~/.local/bin/st-urls). PATH is set here because dwm
+ * starts st through `sh -l`, which drops ~/.local/bin; st-urls also needs it to
+ * find the dmenu and firefox-esr wrappers there. */
+#define URLCMD(mode) { "/bin/sh", "-c", \
+	"PATH=\"$HOME/.local/bin:$PATH\" exec st-urls " mode, NULL }
+static char *urlopen[] = URLCMD("open");
+static char *urlcopy[] = URLCMD("copy");
+
 static Shortcut shortcuts[] = {
 	/* mask                 keysym          function        argument */
 	{ XK_ANY_MOD,           XK_Break,       sendbreak,      {.i =  0} },
 	{ ControlMask,          XK_Print,       toggleprinter,  {.i =  0} },
 	{ TERMMOD,              XK_Return,      newterm,        {.i = 0} },
+	{ TERMMOD,              XK_O,           pipescreen,     {.v = urlopen} },
+	{ TERMMOD,              XK_L,           pipescreen,     {.v = urlcopy} },
 	{ ShiftMask,            XK_Print,       printscreen,    {.i =  0} },
 	{ XK_ANY_MOD,           XK_Print,       printsel,       {.i =  0} },
 	{ TERMMOD,              XK_Prior,       zoom,           {.f = +1} },
